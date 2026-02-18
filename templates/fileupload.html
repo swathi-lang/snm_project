@@ -1,0 +1,77 @@
+{% extends 'dashboard.html' %}
+{% block title %}<title>Upload File</title>{% endblock %}
+{% block addess %}
+<link rel="stylesheet" href="/static/fileupload.css">
+{% endblock %}
+
+{% block content %}
+<div id="upload-page">
+<div class="container">
+
+    <h2>Upload File</h2>
+
+    <form id="uploadForm" method="post" action="{{url_for('fileupload')}}" enctype="multipart/form-data">
+
+
+        <div class="form-group">
+            <input type="file" name="file" id="file"><br><br>
+        </div>
+
+        <button type="submit">Upload File</button>
+
+        <div class="files" id="filesList"></div>
+
+    </form>
+
+</div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("uploadForm");
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const formData = new FormData(form);
+
+        fetch(form.action, {
+            method: "POST",
+            body: formData
+        })
+        .then(response => {
+            if (response.redirected) {
+                window.location.href = response.url;
+                return;
+            }
+            return response.text();
+        })
+        .then(() => {
+
+            const title = form.file_title.value;
+            const fileName = form.file.files[0].name;
+
+            const fileItem = document.createElement("div");
+            fileItem.classList.add("file-item");
+
+            fileItem.innerHTML = `
+                <h3>${title}</h3>
+                <p>${fileName}</p>
+            `;
+
+            document.getElementById("filesList").appendChild(fileItem);
+
+            form.reset();
+        })
+        .catch(err => {
+            console.error("Error:", err);
+            alert("File upload failed");
+        });
+
+    });
+
+});
+</script>
+
+{% endblock %}

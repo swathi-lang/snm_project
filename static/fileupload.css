@@ -1,0 +1,77 @@
+/* PAGE CENTERING */
+#upload-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 60px;
+}
+
+/* CARD */
+.container {
+    width: 420px;
+    background: #79a8ce;
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+/* TITLE */
+ h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #d91a56;
+}
+
+/* 🔥 MAKE FORM VERTICAL */
+#uploadForm {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* FILE INPUT */
+input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px dashed #4CAF50;
+    border-radius: 10px;
+    background: #f9fff9;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+input[type="file"]:hover {
+    background: #f1fff1;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4CAF50, #2ecc71);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* UPLOADED FILE LIST */
+.files {
+    margin-top: 10px;
+}
+
+.file-item {
+    background: #f4f6f7;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 10px;
+    border-left: 4px solid #4CAF50;
+}

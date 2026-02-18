@@ -1,0 +1,204 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+b {
+    color: #ff4757;
+    display: block;
+    padding: 10px;
+    background: rgba(255, 71, 87, 0.1);
+    margin: 10px 0;
+    border-radius: 5px;
+}
+
+.navbar {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.one {
+    position: relative;
+}
+
+.btn {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+.content {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    min-width: 200px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.one:hover .content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.content a {
+    display: block;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+}
+
+.content a:hover {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+}
+
+.btn1 {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn1:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+}
+
+form[method="post"] {
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.1);
+    padding: 8px 15px;
+    border-radius: 25px;
+    position: relative;
+}
+
+input[name="search_value"] {
+    border: none;
+    outline: none;
+    background: none;
+    padding: 10px 15px 10px 40px;
+    font-size: 16px;
+    width: 250px;
+    color: #333;
+}
+
+input[name="search_value"]::placeholder {
+    color: #666;
+}
+
+input[name="search_value"] + i {
+    position: absolute;
+    left: 20px;
+    color: #666;
+}
+/* ===== ADD THIS TO END OF dashboard.css ===== */
+
+/* OVERRIDE for addnotes page - FORCES CENTERING */
+body:has(.container) .container,
+#addnotes-page .container {
+    max-width: 600px !important;
+    margin: 40px auto !important;
+    padding: 20px !important;
+    text-align: center !important;
+}
+
+#addnotes-page #noteForm,
+body:has(#noteForm) #noteForm {
+    max-width: 500px !important;
+    margin: 0 auto !important;
+    background: rgba(255,255,255,0.95) !important;
+    padding: 40px !important;
+    border-radius: 20px !important;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2) !important;
+}
+
+#addnotes-page input[name="title"],
+body:has(input[name="title"]) input[name="title"] {
+    width: 100% !important;
+    max-width: 400px !important;
+    margin: 0 auto 20px auto !important;
+    display: block !important;
+    padding: 15px !important;
+    border: 2px solid #667eea !important;
+    border-radius: 10px !important;
+}
+
+#addnotes-page textarea[name="content"],
+body:has(textarea[name="content"]) textarea[name="content"] {
+    width: 100% !important;
+    max-width: 400px !important;
+    height: 160px !important;
+    margin: 0 auto 25px auto !important;
+    display: block !important;
+    padding: 15px !important;
+    border: 2px solid #667eea !important;
+    border-radius: 10px !important;
+}
+
+#addnotes-page button[onclick="addNote()"],
+body:has(button[onclick="addNote()"]) button[onclick="addNote()"] {
+    width: 220px !important;
+    height: 50px !important;
+    margin: 0 auto !important;
+    display: block !important;
+    background: linear-gradient(45deg, #667eea, #764ba2) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-size: 16px !important;
+    font-weight: bold !important;
+}
+
+.container h2 {
+    color: white !important;
+    font-size: 2.5rem !important;
+    text-align: center !important;
+    margin-bottom: 40px !important;
+}
+

@@ -1,0 +1,62 @@
+{% extends 'dashboard.html' %}
+{% block title %}<title>Notes App</title>{% endblock %}
+{% block addess %} <link rel="stylesheet" href="/static/addnotes.css"> {% endblock %}
+{% block content %}
+<div id="addnotes-page">
+<div class="container">
+
+    <h2>My Notes</h2>
+    <form id="noteForm" method='post' action="{{url_for('updatenotes',nid=nid)}}">
+        <div class="form-group">
+            <input type="text" name="title" id="title" value="{{notesdata[1]}}">
+        </div>
+<div class="form-group">
+    <textarea id="content" name= "content">{{notesdata[2]}}</textarea></div>
+<button type="submit">Update Note</button>
+<div class="notes" id="notesList"></div>
+</form>
+</div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("noteForm");
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();  // stop default reload
+
+        const formData = new FormData(form);  // 🔥 take data directly from form
+
+        fetch(form.action, {     // uses action="{{ url_for('addnotes') }}"
+            method: "POST",
+            body: formData
+        })
+        .then(response => {
+            if (response.redirected) {
+                // If Flask redirects after DB insert
+                window.location.href = response.url;
+                return;
+            }
+            return response.text();
+        })
+        .then(() => {
+            // Show note instantly without reload
+            const title = form.title.value;
+            const content = form.content.value;
+
+            const note = document.createElement("div");
+            note.classList.add("note");
+            note.innerHTML = `<h3>${title}</h3><p>${content}</p>`;
+
+            document.getElementById("notesList").appendChild(note);
+
+            form.reset();
+        })
+        .catch(err => {
+            console.error("Error:", err);
+            alert("Failed to save note");
+        });
+    });
+});
+</script>
+
+{% endblock %}

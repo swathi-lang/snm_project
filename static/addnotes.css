@@ -1,0 +1,108 @@
+/* Page Section (not affecting navbar) */
+#addnotes-page {
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Card Container */
+#addnotes-page .container {
+    width: 100%;
+    max-width: 550px;
+    background: #b6388e;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Heading */
+#addnotes-page h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+/* FORM LAYOUT (vertical) */
+#noteForm {
+    display: flex;
+    flex-direction: column;  /* 🔥 Makes everything vertical */
+    gap: 18px;               /* space between title, content, button */
+}
+
+/* Form Groups */
+.form-group {
+    width: 100%;
+}
+
+/* Title Input */
+#title {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+/* Content Textarea */
+#content {
+    width: 100%;
+    height: 130px;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 15px;
+    resize: none;
+    transition: 0.3s;
+}
+
+/* Focus Effects */
+#title:focus,
+#content:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 5px rgba(59, 130, 246, 0.4);
+}
+
+/* Add Note Button */
+#noteForm button {
+    padding: 12px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#noteForm button:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+/* Notes Display Section */
+.notes {
+    margin-top: 25px;
+}
+
+/* Single Note Card */
+.note {
+    background: #f1f5f9;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    border-left: 4px solid #3b82f6;
+}
+
+.note h3 {
+    margin-bottom: 6px;
+    color: #0f172a;
+}
+
+.note p {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.5;
+}

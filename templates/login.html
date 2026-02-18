@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+        <form method="post">
+            <label >User email</label>
+            <input type="email"  name="useremail" placeholder="enter mail"/><br><br>
+            <label >Password</label>
+            <input type="password" name="userpassword" placeholder="enter password"/><br><br>
+            <button>submit</button><br><br>
+            <a href="{{url_for('forgot')}}">forgot password</a>
+        </form>
+    </center>
+</body>
+</html>

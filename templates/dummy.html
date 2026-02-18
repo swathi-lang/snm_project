@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for message in messages %}
+      <b>{{ message }}</b>
+    {% endfor %}
+    
+  {% endif %}
+{% endwith %}
+<nav class="navbar">
+    <div class="one">
+        <button class="btn">Notes<i class="fa-solid fa-caret-down"></i>  </button>
+        <div class="content">
+            <a href="{{url_for('addnotes')}}">Add Notes</a>
+            <a href="#">View All Notes</a>
+            <a href="#">Get Excel</a>
+        </div>
+    </div>
+    <div class="one">
+        <button class="btn">Notes<i class="fa-solid fa-caret-down"></i>  </button>
+        <div class="content">
+            <a href="#">Upload Files</a>
+            <a href="#">View All Files</a>
+        </div>
+    </div>
+    {{session.get('user')}}
+    <a href="#"><button class="btn1">Logout</button></a>
+    <form method="post">
+    <input type="text" name="search_value" placeholder="search"><i class="fas fa-search"></i>
+    </form>
+    </nav>
+    {% block content %}{% endblock %}
+    
+
+</nav>
+</body>
+</html>
+
+{% extends 'dashboard.html' %}
+{% block title %}<title>Notes App</title>{% endblock %}
+{% block addess %} <link rel="stylesheet" href="/static/addnotes.css"> {% endblock %}
+{%block content %}
+<div class="container">
+    <h2>My Notes</h2>
+    <form method="post">
+        <div class="form-group">
+            <input type="text" name="title" id="title" placeholder="Enter note title" >
+        </div>
+<div class="form-group">
+    <textarea id="content" name= "content" placeholder="Enter note content"></textarea></div>
+<button onclick="addNote()">Add Note</button>
+<div class="notes" id="notesList"></div>
+</form>
+</div>
+<script>
+document.getElementById("noteForm").addEventListener("submit", function(e) {
+   e.preventDefault(); // Stop normal form submission
+    const title  = document.getElementById("title").value.trim();
+    const content =document.getElementById("content").value.trim();
+    const carftoken= document.querySelector('[name-csrfmiddlewaretoken]').value;
+    if (title ===""|| content===""){
+        alert("please fill in both fields")
+        return;
+    }
+    fetch("{{url_for('addnotes')}}",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json",
+            "X-CSRFToken":csrfToken
+
+        },
+        body:JSON.stringify({
+            title:title,
+            content:content
+        })
+    })
+.then(response=> response.json())
+.then(data =>{
+    if (data.success){
+        const note=document.createElement("div");
+        notes.classList.add('notes');
+        notes.innerHTML=`
+        <h3>${title}</h3>
+        <p>${content}</p>
+`;
+document.getElementById("notesList").appendChild(notes);
+document.getElementById("title").value="";
+document.getElementById("content").value="";
+    }
+    else{
+        alert("Error saving notes");
+    }
+})
+.catch(error => console.error("Error:",error));
+});
+</Script>
+{ % endblock %}

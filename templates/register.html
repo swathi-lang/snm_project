@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for message in messages %}
+      <b>{{ message }}</b>
+    {% endfor %}
+    
+  {% endif %}
+{% endwith %}
+<body>
+    <center>
+        <form method="post">
+            <label>username</label>
+            <input type="text"name='username'placeholder='enter name'/><br><br>
+            <label>useremail</label>
+            <input type="email"name='useremail' placeholder="enter email"/><br><br>
+            <label>password</label>
+            <input type="password" name="userpassword" placeholder="enter password"/><br><br>
+            <label>submit</label>
+            <button>Submit</button>
+        </form>
+    </center>
+</body>
+</html>
